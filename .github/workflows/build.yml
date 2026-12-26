@@ -1,0 +1,17 @@
+name: Build Mac plugin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release -j 4
+      - run: |
+          cd build/FishStory_artefacts/Release
+          codesign --force --deep -s - "AU/Fish Story.component" "VST3/Fish Story.vst3"
+          zip -ry "$GITHUB_WORKSPACE/FishStory-Mac.zip" AU VST3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FishStory-Mac
+          path: FishStory-Mac.zip
