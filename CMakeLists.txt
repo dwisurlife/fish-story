@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.22)
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "")
+project(FishStory VERSION 1.0.0)
+include(FetchContent)
+FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.8 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(juce)
+juce_add_plugin(FishStory PRODUCT_NAME "Fish Story" PLUGIN_MANUFACTURER_CODE Fsty PLUGIN_CODE Fsh1
+    FORMATS AU VST3 NEEDS_WEB_BROWSER FALSE NEEDS_CURL FALSE)
+target_sources(FishStory PRIVATE Main.cpp)
+target_compile_definitions(FishStory PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(FishStory PRIVATE juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
